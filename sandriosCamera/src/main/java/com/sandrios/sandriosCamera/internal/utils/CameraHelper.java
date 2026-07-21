@@ -73,7 +73,8 @@ public final class CameraHelper {
     }
 
     public static File getOutputMediaFile(Context context, @CameraConfiguration.MediaAction int mediaAction) {
-        File mediaStorageDir = context.getFilesDir();
+//        File mediaStorageDir = context.getFilesDir();
+        File mediaStorageDir = context.getExternalCacheDir();
 
         if (!mediaStorageDir.exists()) {
             if (!mediaStorageDir.mkdirs()) {

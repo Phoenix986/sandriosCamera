@@ -96,7 +96,7 @@ public abstract class BaseSandriosActivity<CameraId> extends SandriosCameraActiv
         ArrayList<String> permissions = new ArrayList<>();
 
         permissions.add(Manifest.permission.CAMERA);
-        permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+//        permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
         if (mediaAction != CameraConfiguration.MEDIA_ACTION_PHOTO) {
             permissions.add(Manifest.permission.RECORD_AUDIO);

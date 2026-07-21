@@ -4,13 +4,14 @@ import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import android.provider.MediaStore;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v4.content.ContextCompat;
-import android.support.v7.widget.RecyclerView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.sandrios.sandriosCamera.R;
@@ -36,7 +37,7 @@ public class ImageGalleryAdapter extends RecyclerView.Adapter<ImageGalleryAdapte
 
         pickerTiles = new ArrayList<>();
 
-        if (type == CameraConfiguration.VIDEO) {
+        if (type == CameraConfiguration.MEDIA_ACTION_VIDEO) {
             Cursor videoCursor = null;
             try {
                 final String[] columns = {MediaStore.Video.VideoColumns.DATA};
@@ -119,16 +120,17 @@ public class ImageGalleryAdapter extends RecyclerView.Adapter<ImageGalleryAdapte
         }
     }
 
+    @NonNull
     @Override
-    public GalleryViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        View view = View.inflate(context, R.layout.image_item, null);
+    public GalleryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = View.inflate(context, R.layout.gallery_item_large, null);
         return new GalleryViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(final GalleryViewHolder holder, final int position) {
+    public void onBindViewHolder(@NonNull final GalleryViewHolder holder, final int position) {
 
-        PickerTile pickerTile = getItem(position);
+        PickerTile pickerTile = getItem(holder.getAdapterPosition());
 
         Uri uri = pickerTile.getImageUri();
         if (uri != null) {
@@ -151,7 +153,7 @@ public class ImageGalleryAdapter extends RecyclerView.Adapter<ImageGalleryAdapte
                 holder.itemView.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        onItemClickListener.onItemClick(holder.itemView, position);
+                        onItemClickListener.onItemClick(holder.itemView, holder.getAdapterPosition());
                     }
                 });
             }
@@ -190,6 +192,7 @@ public class ImageGalleryAdapter extends RecyclerView.Adapter<ImageGalleryAdapte
             return imageUri;
         }
 
+        @NonNull
         @Override
         public String toString() {
             return "ImageTile: " + imageUri;
@@ -197,7 +200,7 @@ public class ImageGalleryAdapter extends RecyclerView.Adapter<ImageGalleryAdapte
 
     }
 
-    class GalleryViewHolder extends RecyclerView.ViewHolder {
+    static class GalleryViewHolder extends RecyclerView.ViewHolder {
         View videoIndicator;
         ImageView iv_thumbnail;
 
